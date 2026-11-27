@@ -236,6 +236,7 @@ with the .tbd class - remove the class once it's real.
     font-size:30px;
     color:#1E1E1E;
     margin-bottom:10px;
+    transition:color .3s;
 }
 
 .contact-card p,
@@ -248,6 +249,28 @@ with the .tbd class - remove the class once it's real.
 
 .contact-card a.contact-line:hover{
     color:#586176;
+}
+
+/* Make the whole card clickable (stretched link) */
+.contact-card a.contact-line::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    border-radius:30px;
+}
+
+.contact-card:has(a.contact-line){
+    cursor:pointer;
+}
+
+.contact-card:has(a.contact-line:hover) h3{
+    color:#586176;
+}
+
+.contact-card a.contact-line:focus-visible::after{
+    outline:3px solid #586176;
+    outline-offset:-3px;
 }
 
 /* ---------- Timings, socials, map ---------- */
@@ -373,6 +396,28 @@ with the .tbd class - remove the class once it's real.
     font-size:16px;
 }
 
+/* ---------- CTA photo (Instructor & Student) ---------- */
+
+.cta-image .cta-photo{
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:380px;
+    max-height:520px;
+    object-fit:cover;
+    object-position:center;
+    border-radius:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+@media(max-width:768px){
+
+.cta-image .cta-photo{
+    min-height:280px;
+}
+
+}
+
 /* ---------- Responsive ---------- */
 
 @media(max-width:1100px){
@@ -492,6 +537,8 @@ hear from you.
 
 <!-- ===================================
 CONTACT CARDS
+Each card is fully clickable: the link inside it is stretched
+over the whole card with the .contact-line::after rule above.
 =================================== -->
 
 <section class="contact-cards">
@@ -509,8 +556,7 @@ CONTACT CARDS
 
 <h3>Call Us</h3>
 
-<!-- Replace the number in both places -->
-<a class="contact-line tbd" href="tel:+910000000000">+91 84469 85955</a>
+<a class="contact-line" href="tel:+918446985955">+91 84469 85955</a>
 
 </div>
 
@@ -525,8 +571,7 @@ CONTACT CARDS
 
 <h3>WhatsApp</h3>
 
-<!-- Replace 910000000000 with the number in international format, no + or spaces -->
-<a class="contact-line tbd" href="https://wa.me/+918446985955" target="_blank" rel="noopener noreferrer">Message us</a>
+<a class="contact-line" href="https://wa.me/918446985955" target="_blank" rel="noopener noreferrer">Message us</a>
 
 </div>
 
@@ -541,8 +586,7 @@ CONTACT CARDS
 
 <h3>Email</h3>
 
-<!-- Replace the address in both places -->
-<a class="contact-line tbd" href="mailto:email@yourdomain.com">admin@lesdanseusesacademy.com</a>
+<a class="contact-line" href="mailto:admin@lesdanseusesacademy.com">admin@lesdanseusesacademy.com</a>
 
 </div>
 
@@ -557,7 +601,7 @@ CONTACT CARDS
 
 <h3>Visit Us</h3>
 
-<p class="tbd">https://maps.app.goo.gl/4qSQsLCKVbVqoKVf6?g_st=ac</p>
+<a class="contact-line" href="https://maps.app.goo.gl/4qSQsLCKVbVqoKVf6" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
 
 </div>
 
@@ -583,7 +627,7 @@ TIMINGS, SOCIALS & MAP
 
 <strong>Office Hours</strong>
 
-<span class="tbd"><strong>11am to 8pm</strong></span>
+<span>11am to 8pm</span>
 
 </div>
 
@@ -602,11 +646,11 @@ TIMINGS, SOCIALS & MAP
 <!-- Replace each # with the profile link -->
 <div class="social-links">
 
-<a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://www.instagram.com/lesdanseusesacademy?lqvp=MXF2a3dxamplYmFiMg==" target="_blank" rel="noopener noreferrer">Instagram</a>
 
-<a href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a href="https://m.facebook.com/lesdanseusesacademy/" target="_blank" rel="noopener noreferrer">Facebook</a>
 
-<a href="#" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://youtube.com/@lesdanseusesacademyofballe5127" target="_blank" rel="noopener noreferrer">YouTube</a>
 
 </div>
 
@@ -619,13 +663,17 @@ TIMINGS, SOCIALS & MAP
 <div class="map-frame">
 
 <!--
-To show the map: in Google Maps choose Share > Embed a map, copy the
-<iframe ...> code, and paste it here in place of the placeholder div.
-Example:
-<iframe src="https://www.google.com/maps/embed?pb=..." loading="lazy" allowfullscreen></iframe>
+Map embed uses the academy's address, so no API key is needed.
+To use Google's official embed code instead: in Google Maps choose
+Share > Embed a map, copy the <iframe ...> code and paste it here.
 -->
 
-<div class="map-placeholder">Google Map - paste the embed code here</div>
+<iframe
+    src="https://www.google.com/maps?q=Les+Danseuses+Academy,+Studio+LDAB,+Third+floor,+Shan+Hira+Building,+MG+Road,+Camp,+Pune,+Maharashtra+411001&amp;output=embed"
+    title="Les Danseuses Academy of Ballet on Google Maps"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
 
 </div>
 
@@ -659,7 +707,7 @@ CALL TO ACTION
 
             </p>
 
-            <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="explore-btn">
+            <a href="https://wa.me/918446985955" target="_blank" rel="noopener noreferrer" class="explore-btn">
 
                 <span class="btn-text">Book a Free Trial</span>
 
@@ -673,11 +721,11 @@ CALL TO ACTION
 
         <div class="cta-image">
 
-            <div class="cta-placeholder" data-img="">
-
-                Ballet Dancer Image
-
-            </div>
+            <img src="https://lh3.googleusercontent.com/d/1Ulo3sWxhM7u1mtt4urSp3c8mMMq5AweW"
+                 class="cta-photo"
+                 alt="Instructor and student at Les Danseuses Academy of Ballet"
+                 loading="lazy"
+                 referrerpolicy="no-referrer">
 
         </div>
 
